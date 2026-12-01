@@ -217,10 +217,10 @@
   margin-top: 8px;
 }
 
-/* The test header, drawn as the real 8-pin strip. */
+/* The test header, drawn as the real 10-pin strip. */
 .header {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 0;
   max-width: 900px;
   margin: 28px 0 0;

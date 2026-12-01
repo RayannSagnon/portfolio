@@ -64,7 +64,7 @@ function Block({ title, part, tone }: { title: string; part: string; tone?: "pow
   );
 }
 
-/** The two 5 V supplies: shared before, kept apart by JP1 after. */
+/** The two 5 V supplies: shared before, kept apart by J1 after. */
 function Supplies({ after }: { after: boolean }) {
   const { ui } = useLocale();
   const tt = ui.pages.stories.telemetry;
@@ -89,7 +89,7 @@ function Supplies({ after }: { after: boolean }) {
           <circle cx="170" cy="115" r="3.5" fill={ink} />
           <circle cx="170" cy="125" r="3.5" fill={ink} fillOpacity="0.5" />
           <path d="M184 115 H248" fill="none" stroke={green} strokeWidth="2" />
-          <text x="170" y="150" fill={green} fontSize="12" textAnchor="middle" fontFamily={mono}>JP1</text>
+          <text x="170" y="150" fill={green} fontSize="12" textAnchor="middle" fontFamily={mono}>J1</text>
         </>
       ) : (
         <>
@@ -198,7 +198,7 @@ export function Telemetry() {
           </div>
         </div>
         <figure className={t.sheet} data-show>
-          <Image src="/images/telemetry/power-block.png" alt={tt.powerAlt} width={1550} height={806} sizes="(max-width: 820px) 100vw, 900px" />
+          <Image src="/images/telemetry/power-block.png" alt={tt.powerAlt} width={980} height={512} sizes="(max-width: 820px) 100vw, 900px" />
           <figcaption>{tt.powerCaption}</figcaption>
         </figure>
       </Chapter>
@@ -209,7 +209,7 @@ export function Telemetry() {
         </p>
         <ol className={t.header} data-show aria-label={tt.testTitle}>
           {tt.pins.map((pin, i) => (
-            <li key={pin}>
+            <li key={i}>
               <span className={t.pinNo}>{i + 1}</span>
               <i aria-hidden="true" />
               <code>{pin}</code>
