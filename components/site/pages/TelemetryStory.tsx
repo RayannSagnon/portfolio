@@ -162,11 +162,11 @@ export function Telemetry() {
           {tt.schematic}
         </p>
         <figure className={t.sheet} data-show data-wide>
-          <a className={t.sheetScroll} href="/documents/telemetry-v2-schematic.pdf" target="_blank" rel="noopener noreferrer">
-            <Image src="/images/telemetry/schematic.png" alt={tt.schematicAlt} width={2130} height={1358} sizes="(max-width: 820px) 100vw, 1100px" />
+          <a className={t.sheetScroll} href="/documents/hall-accelerometer-schematic.pdf" target="_blank" rel="noopener noreferrer">
+            <Image src="/images/telemetry/schematic.png" alt={tt.schematicAlt} width={2030} height={1330} sizes="(max-width: 820px) 100vw, 1100px" />
           </a>
           <figcaption>
-            <a href="/documents/telemetry-v2-schematic.pdf" target="_blank" rel="noopener noreferrer">
+            <a href="/documents/hall-accelerometer-schematic.pdf" target="_blank" rel="noopener noreferrer">
               {tt.schematicPdf}
             </a>
           </figcaption>

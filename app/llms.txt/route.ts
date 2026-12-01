@@ -53,7 +53,7 @@ ${roles.join("\n")}
 - [About](${absoluteUrl("/about")}): background, from Ouagadougou to Ottawa, and why electrical engineering.
 - [CV (PDF, English)](${absoluteUrl("/documents/rayann-sagnon-cv-en.pdf")})
 - [CV (PDF, French)](${absoluteUrl("/documents/rayann-sagnon-cv-fr.pdf")})
-- [Hall + Accelerometer Sensor Board schematic (PDF)](${absoluteUrl("/documents/telemetry-v2-schematic.pdf")})
+- [Hall + Accelerometer Sensor Board schematic (PDF)](${absoluteUrl("/documents/hall-accelerometer-schematic.pdf")})
 `;
 
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });

@@ -14,7 +14,11 @@ const nextConfig: NextConfig = {
       source,
       destination: "/",
       permanent: false,
-    }));
+    })).concat({
+      source: "/documents/telemetry-v2-schematic.pdf",
+      destination: "/documents/hall-accelerometer-schematic.pdf",
+      permanent: true,
+    });
   },
   async rewrites() {
     return [{ source: "/favicon.ico", destination: "/icon" }];
