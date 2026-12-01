@@ -109,7 +109,7 @@ export const siteEn = {
     open: "See all my work",
   },
   projectList: [
-    { id: "telemetry", name: "Telemetry V2 Sensor Board", type: "Hardware", status: "Layout done, DRC clean", href: "/projects/telemetry-sensor-board" },
+    { id: "telemetry", name: "Hall + Accelerometer Sensor Board", type: "Hardware", status: "Layout done, DRC clean", href: "/projects/telemetry-sensor-board" },
     { id: "tachometer", name: "Automotive Dashboard PCB", type: "Hardware", status: "Manufacturing files ready", href: "/projects/tachometer" },
     { id: "kits", name: "RC car and robotic arm", type: "Robotics", status: "Kits, computer vision added to the arm", href: "/projects/kits" },
     { id: "goforit", name: "GoForIt", type: "Product", status: "In development", href: "/projects/goforit" },

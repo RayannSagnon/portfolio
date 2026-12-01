@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { cardFonts, DIM, INK, PAPER } from "@/lib/og/card";
 
-export const alt = "Telemetry V2 Sensor Board, designed by Rayann Sagnon for uOttawa Supermileage: layout complete, 0 DRC violations.";
+export const alt = "Hall + Accelerometer Sensor Board, designed by Rayann Sagnon for uOttawa Supermileage: layout complete, 0 DRC violations.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -20,8 +20,9 @@ export default async function OpenGraphImage() {
         <img src={src} width={630} height={630} style={{ objectFit: "cover" }} alt="" />
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "56px 52px 60px" }}>
           <div style={{ display: "flex", fontSize: 24, color: DIM }}>Rayann Sagnon · uOttawa Supermileage</div>
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 68, lineHeight: 1.02, letterSpacing: -2 }}>
-            <span>Telemetry V2</span>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 60, lineHeight: 1.02, letterSpacing: -2 }}>
+            <span>Hall +</span>
+            <span>Accelerometer</span>
             <span>Sensor Board</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>

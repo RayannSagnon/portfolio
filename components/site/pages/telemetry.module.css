@@ -1,4 +1,4 @@
-/* Telemetry V2: the system drawn as blocks, the jumper before and after, the test header. */
+/* Hall + accelerometer board: the system drawn as blocks, the jumper before and after, the test header. */
 .hero {
   padding: clamp(28px, 4vw, 56px);
   border: 1px solid rgba(245, 245, 242, 0.14);

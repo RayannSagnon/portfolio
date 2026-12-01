@@ -24,7 +24,7 @@ export function GET() {
 
 - Studies: ${exp.school.title}. ${line(exp.school.body)}
 - Team: electrical team member (telemetry) at uOttawa Supermileage since September 2026.
-- Main project: the Telemetry V2 Sensor Board. ${line(pagesEn.home.proofLine)}
+- Main project: the Hall + Accelerometer Sensor Board. ${line(pagesEn.home.proofLine)}
 - Status of the boards: designed, not fabricated or tested yet. No test results are claimed.
 - Tools: Altium Designer, Altium 365, soldering, oscilloscope, Arduino.
 - Languages: English and French (the site is bilingual).
@@ -34,7 +34,7 @@ export function GET() {
 
 ${projects.join("\n")}
 
-## Telemetry V2 Sensor Board, in numbers
+## Hall + Accelerometer Sensor Board, in numbers
 
 ${t.numbers.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 
@@ -53,7 +53,7 @@ ${roles.join("\n")}
 - [About](${absoluteUrl("/about")}): background, from Ouagadougou to Ottawa, and why electrical engineering.
 - [CV (PDF, English)](${absoluteUrl("/documents/rayann-sagnon-cv-en.pdf")})
 - [CV (PDF, French)](${absoluteUrl("/documents/rayann-sagnon-cv-fr.pdf")})
-- [Telemetry V2 schematic (PDF)](${absoluteUrl("/documents/telemetry-v2-schematic.pdf")})
+- [Hall + Accelerometer Sensor Board schematic (PDF)](${absoluteUrl("/documents/telemetry-v2-schematic.pdf")})
 `;
 
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });

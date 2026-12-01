@@ -111,7 +111,7 @@ export const siteFr: SiteCopy = {
     open: "Voir tout mon travail",
   },
   projectList: [
-    { id: "telemetry", name: "Carte capteurs Télémétrie V2", type: "Hardware", status: "Routage terminé, DRC sans erreur", href: "/projects/telemetry-sensor-board" },
+    { id: "telemetry", name: "Carte capteurs Hall + accéléromètre", type: "Hardware", status: "Routage terminé, DRC sans erreur", href: "/projects/telemetry-sensor-board" },
     { id: "tachometer", name: "PCB de tableau de bord", type: "Hardware", status: "Fichiers de fabrication prêts", href: "/projects/tachometer" },
     { id: "kits", name: "Voiture RC et bras robotique", type: "Robotique", status: "Kits, vision par ordinateur ajoutée au bras", href: "/projects/kits" },
     { id: "goforit", name: "GoForIt", type: "Produit", status: "En développement", href: "/projects/goforit" },
