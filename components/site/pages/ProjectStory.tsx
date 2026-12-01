@@ -20,6 +20,12 @@ const NEXT: Record<StorySlug, { href: string; id: string }> = {
   standout: { href: "/projects/telemetry-sensor-board", id: "telemetry" },
 };
 
+/** Public repositories with the design files, for the boards that have one. */
+const REPO: Partial<Record<StorySlug, string>> = {
+  telemetry: "https://github.com/RayannSagnon/telemetry-v2-sensor-board",
+  tachometer: "https://github.com/RayannSagnon/automotive-dashboard-pcb",
+};
+
 const TIMELINE_IMAGES = [
   "/images/site/tachometer-schematic.png",
   "",
@@ -61,6 +67,12 @@ export function ProjectStory({ slug }: { slug: StorySlug }) {
               </div>
             ))}
           </dl>
+          {REPO[slug] && (
+            <a className={`${s.pill} ${s.repo}`} href={REPO[slug]} target="_blank" rel="noopener noreferrer">
+              {st.repo}
+              <ArrowUpRight aria-hidden="true" strokeWidth={1.5} />
+            </a>
+          )}
         </header>
 
         {slug === "telemetry" && <Telemetry />}

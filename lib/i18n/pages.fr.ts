@@ -27,6 +27,7 @@ export const pagesFr: PagesCopy = {
   story: {
     drag: "Faites tourner la carte",
     nextLabel: "Projet suivant",
+    repo: "Fichiers de conception sur GitHub",
     openFull: "Ouvrir en grand",
     hiring: "Vous recrutez un stagiaire en électronique pour l'été 2027 ?",
     before: "Avant",

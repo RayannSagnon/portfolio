@@ -26,6 +26,7 @@ export const pagesEn = {
   story: {
     drag: "Drag to turn the board",
     nextLabel: "Next project",
+    repo: "Design files on GitHub",
     openFull: "Open full size",
     hiring: "Hiring a hardware intern for summer 2027?",
     before: "Before",

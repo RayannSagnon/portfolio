@@ -58,6 +58,12 @@
   line-height: 1.4;
 }
 
+.repo {
+  align-self: flex-start;
+  justify-self: start;
+  margin-top: 28px;
+}
+
 /* Heroes */
 .heroModel {
   position: relative;
