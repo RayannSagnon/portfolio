@@ -22,7 +22,7 @@ const NEXT: Record<StorySlug, { href: string; id: string }> = {
 
 /** Public repositories with the design files, for the boards that have one. */
 const REPO: Partial<Record<StorySlug, string>> = {
-  telemetry: "https://github.com/RayannSagnon/telemetry-v2-sensor-board",
+  telemetry: "https://github.com/RayannSagnon/hall-accelerometer-sensor-board",
   tachometer: "https://github.com/RayannSagnon/automotive-dashboard-pcb",
 };
 
