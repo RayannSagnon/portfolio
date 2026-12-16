@@ -25,7 +25,7 @@ export function GET() {
 - Studies: ${exp.school.title}. ${line(exp.school.body)}
 - Team: electrical team member (telemetry) at uOttawa Supermileage since September 2026.
 - Main project: the Hall + Accelerometer Sensor Board. ${line(pagesEn.home.proofLine)}
-- Status of the boards: designed, not fabricated or tested yet. No test results are claimed.
+- Status of the boards: designed, not tested yet. The sensor board is team work: Rayann designed the first version, the club's electrical lead made the second one, TLM-BLADE-01. No test results are claimed.
 - Tools: Altium Designer, Altium 365, soldering, oscilloscope, Arduino.
 - Languages: English and French (the site is bilingual).
 - Contact: ${site.email}, ${site.linkedin}

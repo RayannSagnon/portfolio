@@ -64,11 +64,10 @@ function Block({ title, part, tone }: { title: string; part: string; tone?: "pow
   );
 }
 
-/** The two 5 V supplies: shared before, kept apart by J1 after. */
+/** The sensors' 5 V: picked by a jumper in the first version, switched by U1 in TLM-BLADE-01. */
 function Supplies({ after }: { after: boolean }) {
   const { ui } = useLocale();
   const tt = ui.pages.stories.telemetry;
-  const red = "#ee5544";
   const green = "#73d97f";
   const ink = "#f5f5f2";
   const mono = "var(--font-geist), monospace";
@@ -78,9 +77,20 @@ function Supplies({ after }: { after: boolean }) {
       <text x="64" y="55" fill={ink} fontSize="13" textAnchor="middle" fontFamily={mono}>CAR 5V</text>
       <rect x="16" y="160" width="96" height="40" rx="6" fill="none" stroke={ink} strokeOpacity="0.5" />
       <text x="64" y="185" fill={ink} fontSize="13" textAnchor="middle" fontFamily={mono}>USB 5V</text>
-      <rect x="248" y="95" width="96" height="40" rx="6" fill="none" stroke={ink} strokeOpacity="0.5" />
-      <text x="296" y="120" fill={ink} fontSize="12" textAnchor="middle" fontFamily={mono}>{tt.sensor.toUpperCase()}</text>
       {after ? (
+        <>
+          <path d="M112 50 H148 M208 50 H248" fill="none" stroke={green} strokeWidth="2" />
+          <rect x="148" y="30" width="60" height="40" rx="6" fill="#111113" stroke={green} />
+          <text x="178" y="55" fill={green} fontSize="13" textAnchor="middle" fontFamily={mono}>U1</text>
+          <path d="M178 106 V74" fill="none" stroke={ink} strokeOpacity="0.45" strokeWidth="2" strokeDasharray="5 5" />
+          <text x="178" y="122" fill={ink} fontSize="12" textAnchor="middle" fontFamily={mono}>!RST</text>
+          <rect x="248" y="30" width="96" height="40" rx="6" fill="none" stroke={ink} strokeOpacity="0.5" />
+          <text x="296" y="55" fill={ink} fontSize="12" textAnchor="middle" fontFamily={mono}>{tt.sensor.toUpperCase()}</text>
+          <path d="M112 180 H248" fill="none" stroke={ink} strokeOpacity="0.45" strokeWidth="2" />
+          <rect x="248" y="160" width="96" height="40" rx="6" fill="none" stroke={ink} strokeOpacity="0.5" />
+          <text x="296" y="185" fill={ink} fontSize="12" textAnchor="middle" fontFamily={mono}>MCP2221A</text>
+        </>
+      ) : (
         <>
           <path d="M112 50 H170 V100" fill="none" stroke={green} strokeWidth="2" />
           <path d="M112 180 H170 V130" fill="none" stroke={ink} strokeOpacity="0.45" strokeWidth="2" strokeDasharray="5 5" />
@@ -90,17 +100,20 @@ function Supplies({ after }: { after: boolean }) {
           <circle cx="170" cy="125" r="3.5" fill={ink} fillOpacity="0.5" />
           <path d="M184 115 H248" fill="none" stroke={green} strokeWidth="2" />
           <text x="170" y="150" fill={green} fontSize="12" textAnchor="middle" fontFamily={mono}>J1</text>
-        </>
-      ) : (
-        <>
-          <path d="M112 50 H200 V180 H112 M200 115 H248" fill="none" stroke={red} strokeWidth="2" />
-          <circle cx="200" cy="115" r="4" fill={red} />
-          <text x="208" y="160" fill={red} fontSize="11" fontFamily={mono}>{tt.backfeed}</text>
+          <rect x="248" y="95" width="96" height="40" rx="6" fill="none" stroke={ink} strokeOpacity="0.5" />
+          <text x="296" y="120" fill={ink} fontSize="12" textAnchor="middle" fontFamily={mono}>HALL</text>
         </>
       )}
     </svg>
   );
 }
+
+/** The three sheets of the current schematic, in the order of schematicAlts. */
+const SHEETS = [
+  { src: "/images/telemetry/schematic-power.png", width: 1471, height: 554 },
+  { src: "/images/telemetry/schematic-sensor.png", width: 1240, height: 910 },
+  { src: "/images/telemetry/schematic-controller.png", width: 1164, height: 725 },
+];
 
 export function Telemetry() {
   const { ui } = useLocale();
@@ -162,9 +175,11 @@ export function Telemetry() {
           {tt.schematic}
         </p>
         <figure className={t.sheet} data-show data-wide>
-          <a className={t.sheetScroll} href="/documents/hall-accelerometer-schematic.pdf" target="_blank" rel="noopener noreferrer">
-            <Image src="/images/telemetry/schematic.png" alt={tt.schematicAlt} width={2030} height={1330} sizes="(max-width: 820px) 100vw, 1100px" />
-          </a>
+          {SHEETS.map((sheet, i) => (
+            <a key={sheet.src} className={t.sheetScroll} href="/documents/hall-accelerometer-schematic.pdf" target="_blank" rel="noopener noreferrer">
+              <Image {...sheet} alt={tt.schematicAlts[i]} sizes="(max-width: 820px) 100vw, 1100px" />
+            </a>
+          ))}
           <figcaption>
             <a href="/documents/hall-accelerometer-schematic.pdf" target="_blank" rel="noopener noreferrer">
               {tt.schematicPdf}
@@ -191,14 +206,14 @@ export function Telemetry() {
                 {st.after}
               </button>
             </div>
-            <figure className={t.supply} data-bad={!after || undefined}>
+            <figure className={t.supply}>
               <figcaption>{after ? tt.afterLabel : tt.beforeLabel}</figcaption>
               <Supplies after={after} />
             </figure>
           </div>
         </div>
         <figure className={t.sheet} data-show>
-          <Image src="/images/telemetry/power-block.png" alt={tt.powerAlt} width={980} height={512} sizes="(max-width: 820px) 100vw, 900px" />
+          <Image src="/images/telemetry/schematic-power.png" alt={tt.powerAlt} width={1471} height={554} sizes="(max-width: 820px) 100vw, 900px" />
           <figcaption>{tt.powerCaption}</figcaption>
         </figure>
       </Chapter>

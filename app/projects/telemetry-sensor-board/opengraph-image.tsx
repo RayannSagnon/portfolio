@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { cardFonts, DIM, INK, PAPER } from "@/lib/og/card";
 
-export const alt = "Hall + Accelerometer Sensor Board, designed by Rayann Sagnon for uOttawa Supermileage: layout complete, 0 DRC violations.";
+export const alt = "Hall + Accelerometer Sensor Board, by Rayann Sagnon and the uOttawa Supermileage electrical team: layout complete, 0 DRC violations.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -28,7 +28,7 @@ export default async function OpenGraphImage() {
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 25, color: GREEN }}>
               <div style={{ width: 12, height: 12, borderRadius: 6, background: GREEN }} />
-              Layout complete, 0 DRC violations
+              TLM-BLADE-01, 0 DRC violations
             </div>
             <div style={{ display: "flex", fontSize: 22, color: DIM }}>Wheel speed + acceleration → USB → the car&apos;s computer</div>
           </div>
